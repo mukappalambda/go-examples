@@ -1,4 +1,4 @@
-FROM golang:1.24.2-alpine AS build
+FROM golang:1.27.3-alpine AS build
 
 WORKDIR /src
 
@@ -9,6 +9,8 @@ RUN CGO_ENABLED=0 go build -o /gin-demo-server -ldflags="-s -w" cmd/gin-demo-ser
 FROM scratch
 
 COPY --from=build /gin-demo-server /gin-demo-server
+
+USER 65532:65532
 
 EXPOSE 8080
 
